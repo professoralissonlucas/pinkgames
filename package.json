@@ -1,0 +1,8 @@
+{
+  "name": "pink-games-stop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pink Games com STOP multiplayer em tempo real",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.3" }
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pink Games</title>
+    <meta
+      name="description"
+      content="Plataforma de jogos com digitação, termo e Stop em uma identidade visual delicada e divertida."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Pink Games logo">
+          <span class="brand-mark">P</span>
+          <span class="brand-name">Pink Games</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#home">Início</a>
+          <a href="#games">Jogos</a>
+          <a href="#typing-game">Digitação</a>
+          <a href="#termo-game">Termo</a>
+          <a href="#stop-game">Stop</a>
+        </nav>
+
+        <button id="profileBtn" class="profile-chip" aria-label="Abrir perfil do jogador">
+          <span id="headerAvatar" class="avatar-badge">💖</span>
+          <span id="headerNick">Jogador</span>
+        </button>
+      </header>
+
+      <main id="home">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Diversão em grupo</span>
+            <h1>Seu cantinho de jogos favoritos com energia rosa.</h1>
+            <p>
+              Escolha um nick, personalize seu avatar e divirta-se com digitação,
+              desafios de palavras e rounds de Stop com os amigos.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-scroll="games">Explorar jogos</button>
+              <button class="secondary-btn" id="openProfileFromHero">Configurar perfil</button>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="phone-card">
+              <div class="mini-score">⭐ 11.480</div>
+              <div class="mini-avatars">
+                <span>💗</span>
+                <span>🎀</span>
+                <span>🌸</span>
+              </div>
+              <div class="mini-lines">
+                <span class="line short"></span>
+                <span class="line"></span>
+                <span class="line short"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="games" class="games-grid" aria-label="Lista de jogos disponíveis">
+          <article class="game-card accent-pink">
+            <div class="game-icon">⌨️</div>
+            <h2>Jogo de Digitação</h2>
+            <p>Desafie sua rapidez e acerte a maior quantidade de palavras em 60 segundos.</p>
+            <button class="card-btn" data-scroll="typing-game">Jogar</button>
+          </article>
+
+          <article class="game-card accent-purple">
+            <div class="game-icon">🧠</div>
+            <h2>Termo</h2>
+            <p>Descubra a palavra do dia com pistas por letras e posições estratégicas.</p>
+            <button class="card-btn" data-scroll="termo-game">Jogar</button>
+          </article>
+
+          <article class="game-card accent-rose">
+            <div class="game-icon">🎲</div>
+            <h2>Stop Online</h2>
+            <p>Crie categorias, sorteie letras e monte seu melhor conjunto de respostas.</p>
+            <button class="card-btn" data-scroll="stop-game">Jogar</button>
+          </article>
+        </section>
+
+        <section id="typing-game" class="game-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Modo solo</span>
+              <h2>Jogo de Digitação</h2>
+            </div>
+            <button class="secondary-btn back-home-btn" data-back-home="games">🏠 Voltar ao menu</button>
+          </div>
+
+          <div class="typing-scoreboard">
+            <div class="stat-box">
+              <span>Tempo</span>
+              <strong id="typingTimer">60</strong>
+            </div>
+            <div class="stat-box">
+              <span>Palavras</span>
+              <strong id="typingCorrect">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Pontuação</span>
+              <strong id="typingScore">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Erros</span>
+              <strong id="typingErrors">0</strong>
+            </div>
+          </div>
+
+          <div class="typing-zone">
+            <p class="word-label">Palavra atual</p>
+            <div id="typingWord" class="word-display">Clique em iniciar</div>
+            <input
+              id="typingInput"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Campo de digitação"
+              placeholder="Digite a palavra aqui"
+            />
+            <div class="action-row">
+              <button id="startTypingBtn" class="primary-btn">Iniciar partida</button>
+              <button id="restartTypingBtn" class="secondary-btn">Jogar de novo</button>
+            </div>
+          </div>
+
+          <div id="typingResult" class="result-box" aria-live="polite"></div>
+        </section>
+
+        <section id="termo-game" class="game-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Palavra do dia</span>
+              <h2>Termo</h2>
+            </div>
+            <button class="secondary-btn back-home-btn" data-back-home="games">🏠 Voltar ao menu</button>
+          </div>
+
+          <div class="termo-layout">
+            <div class="termo-board-wrap">
+              <div id="termoBoard" class="termo-board" aria-label="Tabuleiro do Termo"></div>
+              <div id="termoCurrentGuess" class="current-guess" aria-live="polite">Digite sua tentativa</div>
+            </div>
+
+            <div class="termo-keyboard-wrap">
+              <div id="termoKeyboard" class="keyboard" aria-label="Teclado virtual"></div>
+              <div class="termo-actions">
+                <button id="clearTermoBtn" class="secondary-btn">Apagar</button>
+                <button id="submitTermoBtn" class="primary-btn">Enviar</button>
+                <button id="newTermoBtn" class="secondary-btn">Nova partida</button>
+                <button id="shareTermoBtn" class="ghost-btn">Compartilhar</button>
+              </div>
+              <p id="termoMessage" class="termo-message" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="stop-game" class="game-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Stop multiplayer</span>
+              <h2>STOP! Online</h2>
+            </div>
+            <button class="secondary-btn back-home-btn" data-back-home="games">🏠 Voltar ao menu</button>
+          </div>
+
+          <div id="stopLobbyEntry" class="stop-entry">
+            <div class="stop-entry-card">
+              <span class="stop-logo">STOP<span>!</span></span>
+              <label for="stopNick">Seu apelido</label>
+              <input id="stopNick" maxlength="12" placeholder="Ex.: Maria" />
+              <div class="stop-entry-actions">
+                <button id="createStopRoomBtn" class="primary-btn">Criar sala</button>
+                <button id="showJoinStopBtn" class="secondary-btn">Entrar em sala</button>
+              </div>
+              <div id="stopJoinRow" class="hidden">
+                <input id="stopRoomCode" maxlength="8" placeholder="Código da sala" />
+                <input id="stopRoomPassword" type="password" placeholder="Senha (se houver)" />
+                <button id="joinStopRoomBtn" class="primary-btn small">Entrar</button>
+              </div>
+              <p id="stopConnectionMessage" class="stop-message"></p>
+            </div>
+          </div>
+
+          <div id="stopRoom" class="hidden">
+            <div class="room-top">
+              <div>
+                <span class="eyebrow">Sala</span>
+                <h3 id="stopRoomCodeTitle"></h3>
+              </div>
+              <div class="room-actions"><button id="copyStopInviteBtn" class="secondary-btn small">Copiar convite</button><button id="leaveStopRoomBtn" class="ghost-btn small">Sair</button></div>
+            </div>
+
+            <div id="stopLobby" class="stop-lobby">
+              <div class="lobby-panel">
+                <h3>Participantes</h3>
+                <div id="stopPlayers" class="player-list"></div>
+              </div>
+              <div id="stopAdminConfig" class="lobby-panel stop-config">
+                <h3>Configurar partida</h3>
+                <label>Sala pública <select id="stopPublic"><option value="true">Sim</option><option value="false">Não</option></select></label>
+                <label>Senha <input id="stopPasswordConfig" type="password" placeholder="Opcional" /></label>
+                <label>Jogadores <input id="stopPlayerLimit" type="number" min="2" max="30" value="12" /></label>
+                <label>Rodadas <select id="stopRounds"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+                <label>Tempo <select id="stopDuration"><option value="30">30 segundos</option><option value="60" selected>1 minuto</option><option value="120">2 minutos</option><option value="90">1 minuto 30</option></select></label>
+                <label class="check-label"><input id="stopBlockHard" type="checkbox" checked /> Bloquear K, W, Y e Z</label>
+                <div class="category-editor">
+                  <span>Categorias</span>
+                  <div id="stopCategoryEditor" class="category-chips"></div>
+                  <div class="category-input-row"><input id="stopCustomCategory" maxlength="28" placeholder="Nova categoria" /><button id="stopAddCategoryBtn" class="primary-btn small">Adicionar</button></div>
+                </div>
+                <button id="startStopGameBtn" class="primary-btn">Iniciar partida</button>
+              </div>
+              <div id="stopWaitingAdmin" class="lobby-panel hidden"><h3>Aguardando o administrador</h3><p>O anfitrião está configurando a partida.</p></div>
+            </div>
+
+            <div id="stopGameArea" class="hidden">
+              <div class="round-header">
+                <div class="round-pill">Rodada <strong id="stopRoundNumber">1</strong>/<span id="stopRoundTotal">10</span></div>
+                <div id="stopLetter" class="big-letter">A</div>
+                <div id="stopTimer" class="stop-timer">01:00</div>
+              </div>
+              <button id="stopButton" class="stop-button">STOP!</button>
+              <div id="stopAnswerGrid" class="stop-answer-grid"></div>
+            </div>
+
+            <div id="stopEvaluation" class="hidden">
+              <h3>Escolha a pontuação de cada resposta</h3>
+              <div id="stopEvaluationTable" class="evaluation-table"></div>
+              <button id="resolveStopRoundBtn" class="primary-btn hidden">Resolver rodada</button>
+            </div>
+
+            <div id="stopRanking" class="hidden">
+              <h3>Ranking geral</h3>
+              <div id="stopRankingList" class="ranking-list"></div>
+              <button id="nextStopRoundBtn" class="primary-btn hidden">Próxima rodada</button>
+            </div>
+
+            <div id="stopFinished" class="hidden podium-wrap">
+              <h2>Fim de partida!</h2>
+              <div id="stopPodium" class="podium"></div>
+              <button id="playAgainStopBtn" class="primary-btn hidden">Jogar novamente</button>
+              <button id="backStopMenuBtn" class="secondary-btn">Voltar ao início</button>
+            </div>
+          </div>
+
+          <div id="stopLegacyHidden" class="hidden">
+            <div id="categoryList"></div><input id="customCategoryInput" /><button id="addCategoryBtn"></button>
+            <button id="drawLetterBtn"></button><div id="drawnLetter"></div><div id="stopAnswers"></div>
+            <button id="submitStopBtn"></button><div id="stopScore"></div><div id="stopSummary"></div>
+            <div id="stopHistory"></div><button id="newStopRoundBtn"></button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="profileModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+        <div class="modal-header">
+          <h3 id="profileTitle">Perfil do jogador</h3>
+          <button id="closeProfileModal" class="close-btn" aria-label="Fechar perfil">×</button>
+        </div>
+
+        <label for="nickInput">Nick</label>
+        <input id="nickInput" type="text" maxlength="12" placeholder="Digite seu nick" />
+
+        <p class="avatar-label">Escolha um personagem</p>
+        <div id="avatarOptions" class="avatar-options"></div>
+
+        <div class="modal-actions">
+          <button id="saveProfileBtn" class="primary-btn">Salvar perfil</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="palavras.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
